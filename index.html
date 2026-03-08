@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roast Quiz 😂</title>
+
+<style>
+
+body{
+font-family: "Segoe UI", sans-serif;
+background:#f4f6fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+width:420px;
+background:white;
+border-radius:18px;
+padding:30px;
+box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ddd;
+margin-bottom:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#6366f1;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.progress{
+margin-top:20px;
+font-size:14px;
+color:#555;
+}
+
+.bar{
+height:6px;
+background:#e5e7eb;
+border-radius:10px;
+margin-top:6px;
+overflow:hidden;
+}
+
+.fill{
+height:6px;
+background:#6366f1;
+width:0%;
+transition:0.4s;
+}
+
+.question{
+font-size:19px;
+margin-top:20px;
+}
+
+.option{
+padding:12px;
+border-radius:10px;
+border:1px solid #e5e7eb;
+margin-top:10px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#f1f5f9;
+}
+
+.correct{
+background:#dcfce7;
+border-color:#22c55e;
+}
+
+.wrong{
+background:#fee2e2;
+border-color:#ef4444;
+}
+
+.result{
+text-align:center;
+font-size:22px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Roast Quiz 😂</h1>
+
+<select id="character">
+<option value="">Select Character</option>
+<option value="pranay">Pranay</option>
+<option value="nipun">Nipun</option>
+<option value="saksham">Saksham</option>
+<option value="sarthak">Sarthak</option>
+</select>
+
+<button onclick="startQuiz()">Start Roast</button>
+
+<div id="quiz"></div>
+
+</div>
+
+<script>
+
+let current=0
+let score=0
+let data=[]
+
+const questions={
+
+pranay:[
+
+{q:"Pranay gym gaya to kya hoga?",o:["Trainer bhaag jayega","Treadmill toot jayega","Dumbbell strike pe chale jayenge","Sab ek saath"],c:3},
+
+{q:"Pranay jab stairs chadhta hai?",o:["Lift ro deti hai","Earthquake alert aa jata hai","Stairs bolti hai bhai mat aa","Gravity confuse ho jati"],c:1},
+
+{q:"Pranay ka diet plan?",o:["Pizza breakfast","Burger lunch","Biryani dinner","Diet sirf word hai"],c:3},
+
+{q:"Pranay race kyun nahi jeetega?",o:["Speed wifi se slow","Shoes protest karte","Motivation so raha","Physics mana kar rahi"],c:0},
+
+{q:"Pranay ka favourite workout?",o:["Fridge open close","Swiggy scroll","Chair test","Sab"],c:3},
+
+{q:"Pranay ka cardio?",o:["Kitchen walk","Fridge run","Sofa jump","None"],c:1},
+
+{q:"Pranay ka nickname?",o:["Food vacuum","Gravity boss","Chair breaker","Sab"],c:2},
+
+{q:"Pranay ka alarm?",o:["Pizza smell","Burger smell","Momos smell","Plate sound"],c:0},
+
+{q:"Pranay ka favourite place?",o:["Kitchen","Dining table","Fridge area","Sab"],c:3},
+
+{q:"Pranay ka dream?",o:["Pizza rain","Burger river","Biryani mountain","All"],c:2},
+
+{q:"Pranay jab diet bolta hai?",o:["Sab haste","Comedy show","Fake news","Sab"],c:3},
+
+{q:"Pranay ka lunch box?",o:["Family pack","Party pack","Unlimited","Mega"],c:2},
+
+{q:"Pranay gym trainer kya bolega?",o:["Main resign karta","Insurance karao","Machine hatao","Sab"],c:3},
+
+{q:"Pranay jab daudta hai?",o:["Slow motion","Dust storm","Earthquake","Sab"],c:2},
+
+{q:"Pranay ka warmup?",o:["Burger curl","Pizza stretch","Fridge lift","Sab"],c:3},
+
+{q:"Pranay ka favourite sound?",o:["Packet khulna","Delivery bell","Plate hit","Sab"],c:1},
+
+{q:"Pranay ka hero?",o:["Hulk","Thor","Food panda","Chef"],c:3},
+
+{q:"Pranay ka hobby?",o:["Eating","Sleeping","Ordering","Sab"],c:3},
+
+{q:"Pranay ka secret talent?",o:["Chair break","Food detect","Snacks radar","Sab"],c:2},
+
+{q:"Pranay ka power?",o:["Unlimited hunger","Gravity control","Food magnet","Sab"],c:3}
+
+],
+
+nipun:[
+
+{q:"Nipun ka walk style?",o:["Fashion walk","Hero entry","Cartoon physics","Random"],c:0},
+
+{q:"Nipun jab bhaagta hai?",o:["Comedy scene","Slow motion","Matrix glitch","All"],c:0},
+
+{q:"Nipun ka balance?",o:["Amazing","Funny","Weird","Random"],c:1},
+
+{q:"Nipun ka swag?",o:["Leg swag","Hero swag","Confused swag","Comedy swag"],c:3},
+
+{q:"Nipun ka entry style?",o:["Hero","Drama","Comedy","Bug"],c:2},
+
+{q:"Nipun ka run?",o:["Cartoon run","Hero run","Funny run","Game run"],c:0},
+
+{q:"Nipun ka jump?",o:["Low","Medium","Funny","Random"],c:2},
+
+{q:"Nipun ka walk meme?",o:["Physics fail","Style overload","Balance bug","Comedy"],c:3},
+
+{q:"Nipun ka secret?",o:["Practice","Luck","Balance","Mystery"],c:2},
+
+{q:"Nipun ka speed?",o:["Medium","Slow","Funny","Random"],c:2},
+
+{q:"Nipun ka hero moment?",o:["Walk","Jump","Run","Dance"],c:0},
+
+{q:"Nipun ka fashion?",o:["Hero","Model","Funny","Random"],c:2},
+
+{q:"Nipun ka reaction?",o:["Laugh","Confuse","Smile","Shock"],c:1},
+
+{q:"Nipun ka vibe?",o:["Hero","Legend","Comedy","Random"],c:2},
+
+{q:"Nipun ka talent?",o:["Walk","Run","Dance","Sab"],c:3},
+
+{q:"Nipun ka level?",o:["Beginner","Pro","Legend","Bug"],c:2},
+
+{q:"Nipun ka move?",o:["Slide","Jump","Walk","Dance"],c:2},
+
+{q:"Nipun ka moment?",o:["Hero","Comedy","Epic","Random"],c:1},
+
+{q:"Nipun ka style?",o:["Unique","Funny","Legend","Random"],c:0},
+
+{q:"Nipun ka entry?",o:["Hero","Comedy","Drama","Random"],c:1}
+
+],
+
+saksham:[
+
+{q:"Saksham shelf tak kaise pahuchta?",o:["Chair","Jump","Ladder","Drone"],c:2},
+
+{q:"Saksham ka nickname?",o:["Mini boss","Pocket edition","Short king","Tiny hero"],c:2},
+
+{q:"Saksham ka dream height?",o:["6ft","7ft","Cloud touch","Rocket"],c:0},
+
+{q:"Saksham ka selfie angle?",o:["Up tilt","Drone","Zoom","Sky"],c:0},
+
+{q:"Saksham ka jump?",o:["Mini jump","Rocket jump","Comedy jump","Lag jump"],c:0},
+
+{q:"Saksham ka reach?",o:["Short","Mini","Tiny","Limited"],c:3},
+
+{q:"Saksham ka hero?",o:["Antman","Spiderman","Ironman","Thor"],c:0},
+
+{q:"Saksham ka swag?",o:["Short swag","Mini swag","Legend swag","All"],c:0},
+
+{q:"Saksham ka ladder use?",o:["Daily","Rare","Emergency","Never"],c:0},
+
+{q:"Saksham ka energy?",o:["Mini energy","Rocket","Funny","Random"],c:0},
+
+{q:"Saksham ka vibe?",o:["Short king","Mini boss","Legend","Random"],c:0},
+
+{q:"Saksham ka intro?",o:["Tiny boss","Mini legend","Pocket hero","Short king"],c:3},
+
+{q:"Saksham ka style?",o:["Mini","Tiny","Legend","Short"],c:0},
+
+{q:"Saksham ka reach fail?",o:["Always","Sometimes","Rare","Never"],c:1},
+
+{q:"Saksham ka moment?",o:["Jump fail","Reach fail","Mini win","Legend"],c:2},
+
+{q:"Saksham ka reaction?",o:["Smile","Laugh","Confuse","Ignore"],c:1},
+
+{q:"Saksham ka height meme?",o:["Mini","Tiny","Short king","All"],c:3},
+
+{q:"Saksham ka upgrade?",o:["Milk","Sleep","Gym","Magic"],c:0},
+
+{q:"Saksham ka hero entry?",o:["Mini hero","Tiny hero","Short king","Legend"],c:2},
+
+{q:"Saksham ka energy level?",o:["Mini","Medium","Rocket","Random"],c:0}
+
+],
+
+sarthak:[
+
+{q:"Sarthak selfie kyun leta?",o:["Lip flex","Camera test","Zoom check","Duck research"],c:0},
+
+{q:"Sarthak ka emoji?",o:["😗","😂","😎","🤨"],c:0},
+
+{q:"Sarthak ka pose?",o:["Duck face","Hero face","Drama face","Filter face"],c:0},
+
+{q:"Sarthak ka swag?",o:["Lip swag","Hero swag","Comedy swag","Overconfidence"],c:0},
+
+{q:"Sarthak ka intro?",o:["Lip king","Duck boss","Smile legend","All"],c:3},
+
+{q:"Sarthak ka mirror reaction?",o:["Lip check","Smile check","Hair check","Pose"],c:0},
+
+{q:"Sarthak ka selfie angle?",o:["Front","Zoom","Lip focus","Random"],c:2},
+
+{q:"Sarthak ka lip power?",o:["Ultra","Mega","Legend","All"],c:3},
+
+{q:"Sarthak ka vibe?",o:["Lip vibe","Smile vibe","Hero vibe","All"],c:0},
+
+{q:"Sarthak ka charm?",o:["Lip charm","Smile charm","Funny charm","Random"],c:0},
+
+{q:"Sarthak ka meme?",o:["Duck meme","Smile meme","Hero meme","Random"],c:0},
+
+{q:"Sarthak ka reaction?",o:["Lip move","Smile","Laugh","Random"],c:0},
+
+{q:"Sarthak ka filter?",o:["Lip filter","HD","Zoom","None"],c:0},
+
+{q:"Sarthak ka talent?",o:["Lip pose","Smile","Comedy","All"],c:3},
+
+{q:"Sarthak ka fame?",o:["Lip fame","Smile fame","Hero fame","Random"],c:0},
+
+{q:"Sarthak ka pose level?",o:["Beginner","Pro","Legend","Ultra"],c:2},
+
+{q:"Sarthak ka look?",o:["Lip focus","Smile focus","Funny focus","All"],c:0},
+
+{q:"Sarthak ka selfie count?",o:["50","100","200","Unlimited"],c:3},
+
+{q:"Sarthak ka flex?",o:["Lip flex","Hero flex","Style flex","Random"],c:0},
+
+{q:"Sarthak ka signature?",o:["Duck face","Smile","Lip pose","All"],c:2}
+
+]
+
+}
+
+function startQuiz(){
+
+let char=document.getElementById("character").value
+if(!char)return
+
+data=questions[char]
+current=0
+score=0
+
+showQuestion()
+
+}
+
+function showQuestion(){
+
+let q=data[current]
+
+let percent=((current+1)/data.length)*100
+
+let html=`
+<div class="progress">
+${current+1} / ${data.length}
+<div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+</div>
+
+<div class="question">${q.q}</div>
+`
+
+q.o.forEach((opt,i)=>{
+html+=`<div class="option" onclick="answer(this,${i})">${opt}</div>`
+})
+
+document.getElementById("quiz").innerHTML=html
+
+}
+
+function answer(el,i){
+
+let correct=data[current].c
+
+let options=document.querySelectorAll(".option")
+
+options.forEach(o=>o.style.pointerEvents="none")
+
+if(i==correct){
+el.classList.add("correct")
+score++
+}else{
+el.classList.add("wrong")
+options[correct].classList.add("correct")
+}
+
+setTimeout(()=>{
+current++
+
+if(current<data.length){
+showQuestion()
+}else{
+showResult()
+}
+
+},900)
+
+}
+
+function showResult(){
+
+document.getElementById("quiz").innerHTML=
+`<div class="result">Score ${score}/20 😂</div>`
+
+}
+
+</script>
+
+</body>
+</html>
